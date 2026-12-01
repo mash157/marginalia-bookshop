@@ -12,12 +12,14 @@
 The experience
 Marginalia is a responsive, editorial-style bookshop concept designed to make browsing feel tactile and unhurried. The interface combines a warm illustrated environment, carefully presented book covers, dimensional interactions, and a Stripe-hosted checkout flow.
 
-Full website walkthrough
+### Full website walkthrough 
 Video title: Marginalia — The Independent Bookshop Experience | Full Website Walkthrough (1:21)
 
 
-<!-- After uploading the MP4 with GitHub's Markdown editor, replace this comment with the generated GitHub user-attachments video URL. Keep the URL in its own paragraph so GitHub can render the player. -->
+https://github.com/user-attachments/assets/630d9a23-2e0f-45fd-b161-6d406b1c4359
 
+
+---
 Highlights
 Immersive book-arc hero — a curved 3D arrangement of books set against the illustrated reading room, with arrow, keyboard, pointer-drag, horizontal-wheel, and timeline navigation.
 Shelf-by-shelf browsing — Fiction and For quiet evenings shelves with staggered entrances, hover lift/pull-out interactions, book details, and a first-line reader.
@@ -82,42 +84,63 @@ npm run build
 npm start
 Set NEXT_PUBLIC_SITE_URL to your deployed site URL when configuring a hosted environment. Configure a Stripe webhook endpoint for that environment and use its corresponding signing secret.
 
-Project structure
-src/
-├── app/
-│   ├── api/
-│   │   ├── checkout/route.ts
-│   │   └── webhooks/stripe/route.ts
-│   ├── checkout/
-│   │   ├── cancel/page.tsx
-│   │   └── success/page.tsx
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
-├── components/
-│   ├── ArcHero.tsx
-│   ├── Bag.tsx
-│   ├── BooksellerPick.tsx
-│   ├── CheckoutSuccess.tsx
-│   ├── Footer.tsx
-│   ├── GenreShelves.tsx
-│   ├── Header.tsx
-│   ├── Motion.tsx
-│   ├── NewOnTable.tsx
-│   ├── Reader.tsx
-│   ├── Skip.tsx
-│   └── Visit.tsx
-├── data/
-│   ├── books.ts
-│   └── site.ts
-└── lib/
-    ├── asset.ts
-    ├── cart.ts
-    └── marginalia.ts
+## 📁 Project Structure
 
-public/
-└── images/               # Local book covers, backs, reading room and shopfront artwork
-Payment-flow notes
+| Directory / File | Description |
+|---|---|
+| `src/app/` | Next.js App Router application |
+| `src/app/api/checkout/route.ts` | Creates Stripe Checkout sessions |
+| `src/app/api/webhooks/stripe/route.ts` | Handles and verifies Stripe webhook events |
+| `src/app/checkout/success/page.tsx` | Successful checkout page |
+| `src/app/checkout/cancel/page.tsx` | Checkout cancellation page |
+| `src/app/globals.css` | Global styles, animations and visual design |
+| `src/app/layout.tsx` | Root application layout |
+| `src/app/page.tsx` | Main bookstore homepage |
+| `src/components/` | Reusable UI components |
+| `ArcHero.tsx` | Interactive curved book hero section |
+| `Bag.tsx` | Shopping bag interface |
+| `BooksellerPick.tsx` | Featured bookseller's pick section |
+| `CheckoutSuccess.tsx` | Checkout success interface |
+| `Footer.tsx` | Website footer |
+| `GenreShelves.tsx` | Genre-based bookshelf sections |
+| `Header.tsx` | Navigation and header |
+| `Motion.tsx` | Motion and animation utilities |
+| `NewOnTable.tsx` | Recently added books section |
+| `Reader.tsx` | Interactive book reader experience |
+| `Skip.tsx` | Skip navigation and accessibility component |
+| `Visit.tsx` | Bookshop visit section |
+| `src/data/` | Website content and book data |
+| `books.ts` | Book collection and product information |
+| `site.ts` | Shared website content and configuration |
+| `src/lib/` | Utility functions and application logic |
+| `asset.ts` | Local asset management |
+| `cart.ts` | Shopping cart functionality |
+| `marginalia.ts` | Marginalia-specific helper utilities |
+| `public/images/` | Local book covers, book backs, reading room and shopfront artwork |
+
+
+## 💳 Payment Flow
+
+| Step | Component / Endpoint | Description |
+|---|---|---|
+| 01 | Shopping Bag | Customer reviews selected books and their order total |
+| 02 | `/api/checkout` | Creates a Stripe Checkout Session |
+| 03 | Stripe Checkout | Customer completes payment through Stripe's hosted checkout page |
+| 04 | Stripe Webhook | Stripe sends a `checkout.session.completed` event to the application |
+| 05 | Signature Verification | Webhook verifies the event using the Stripe signing secret |
+| 06 | Payment Confirmation | Application checks the payment status and processes successful payment events |
+| 07 | `/checkout/success` | Customer is redirected to the checkout success page |
+| 08 | `/checkout/cancel` | Handles customers who cancel the checkout process |
+
+### Stripe Integration
+
+- Stripe Checkout for hosted payment processing.
+- Stripe CLI for local webhook testing.
+- Webhook signature verification for event authenticity.
+- Supports checkout completion and delayed payment event handling.
+- Currently configured and tested in Stripe test mode.
+
+> **Note:** The current webhook implementation verifies and logs payment events. Persistent order storage and production order fulfilment are not yet implemented.
 The bag is stored locally in the browser; there is no application database in this version.
 The checkout route validates requested book variants and calculates prices from the server-side catalogue rather than trusting browser-submitted prices.
 The success page retrieves the Checkout Session from Stripe and confirms payment_status=paid before showing success.

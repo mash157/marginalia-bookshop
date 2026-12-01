@@ -20,6 +20,9 @@ https://github.com/user-attachments/assets/630d9a23-2e0f-45fd-b161-6d406b1c4359
 
 
 ---
+### Project Deployment Link
+[https://marginalia-bookshop.vercel.app/](https://marginalia-bookshop.vercel.app/)
+---
 Highlights
 Immersive book-arc hero — a curved 3D arrangement of books set against the illustrated reading room, with arrow, keyboard, pointer-drag, horizontal-wheel, and timeline navigation.
 Shelf-by-shelf browsing — Fiction and For quiet evenings shelves with staggered entrances, hover lift/pull-out interactions, book details, and a first-line reader.
